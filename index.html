@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grinder's Week | Study Reports</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div>
+            <h1>GRINDER'S WEEK</h1>
+            <p>STUDY PERFORMANCE DASHBOARD</p>
+        </div>
+        <div class="private-tag">PRIVATE REPORT</div>
+    </header>
+
+    <main class="container">
+
+        <section class="controls">
+            <div>
+                <label for="reportType">Select Report</label>
+                <select id="reportType">
+                    <option value="daily">Daily Report</option>
+                    <option value="weekly">Weekly Report</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="reportDate">Report Date / Week</label>
+                <input type="text" id="reportDate"
+                       placeholder="27 December 2026">
+            </div>
+
+            <button id="generateBtn">Generate Report</button>
+            <button id="downloadBtn" class="download">
+                Download PNG ↓
+            </button>
+        </section>
+
+        <section class="preview">
+            <div class="preview-heading">
+                <h2>Report Preview</h2>
+                <span>LIVE CANVAS</span>
+            </div>
+
+            <div class="canvas-wrapper">
+                <canvas id="reportCanvas"
+                        width="1600"
+                        height="1000">
+                </canvas>
+            </div>
+        </section>
+
+        <footer>
+            GRINDER'S WEEK • PRIVATE STUDY COMMUNITY
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
