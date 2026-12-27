@@ -27,6 +27,10 @@ const DATA = {
     weekly: {
         date: "Week 1",
 
+        /* What's its function 
+           as there is no official day-wise goal
+           I think it is not necessary
+        */
         days: [
             { day: "Friday", hours: 8 },
             { day: "Saturday", hours: 9 },
