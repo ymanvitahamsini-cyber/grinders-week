@@ -135,7 +135,7 @@ function drawHeader(title, subtitle, date) {
 
     roundedRect(1220, 65, 300, 55, 12, C.card2);
 
-     text("STAT REPORT", 1370, 100, 18,
+    text("STAT REPORT", 1370, 100, 18,
          C.green, "bold", "center");
         
     text(date, 1520, 165, 19,
@@ -144,7 +144,8 @@ function drawHeader(title, subtitle, date) {
     line(75, 225, 1525, 225);
 }
 
-function drawStatCard(x, y, w, h, title, value,
+function drawStatCard(x, y, w, h, 
+                      title, value,
                       subtitle, accent) {
 
     roundedRect(x, y, w, h, 16, C.card);
