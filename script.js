@@ -135,9 +135,9 @@ function drawHeader(title, subtitle, date) {
 
     roundedRect(1220, 65, 300, 55, 12, C.card2);
 
-    text("PRIVATE REPORT", 1370, 100, 18,
+     text("STAT REPORT", 1370, 100, 18,
          C.green, "bold", "center");
-
+        
     text(date, 1520, 165, 19,
          C.muted, "normal", "right");
 
