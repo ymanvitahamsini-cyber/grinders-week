@@ -8,16 +8,18 @@
 
 const DATA = {
 
-    dailyGoal: 9,
-    weeklyGoal: 60,
+    dailyGoal: "9h 0m",
+    dailyMinimum: "8h 0m",
+    weeklyGoal: "60h 0m",
 
     daily: {
         date: "28 December 2026",
 
         members: [
-        { name: "Etquan", hours: 10.8333 },
-        { name: "Manvita", hours: 9.8333 },
-        { name: "Adnan", hours: 8.5}
+        { name: "Etquan", hours: "10h 50m" },
+        { name: "Manvita", hours: "9h 50m" },
+        { name: "Adnan", hours: "8h 30m" },
+        { name: "Aamir", hours: "9h 40m"}
 ]
     },
 
@@ -25,22 +27,22 @@ const DATA = {
         date: "Week 1",
 
         days: [
-            { day: "Friday", hours: 8 },
-            { day: "Saturday", hours: 9 },
-            { day: "Sunday", hours: 7 },
-            { day: "Monday", hours: 10 },
-            { day: "Tuesday", hours: 8 },
-            { day: "Wednesday", hours: 9 },
-            { day: "Thursday", hours: 9 }
+            { day: "Friday", hours: "8h 0m" },
+            { day: "Saturday", hours: "9h 0m" },
+            { day: "Sunday", hours: "7h 0m" },
+            { day: "Monday", hours: "10h 0m" },
+            { day: "Tuesday", hours: "8h 0m" },
+            { day: "Wednesday", hours: "9h 0m" },
+            { day: "Thursday", hours: "9h 0m" }
         ],
 
         members: [
-            { name: "Member 1", hours: 65 },
-            { name: "Member 2", hours: 62 },
-            { name: "Member 3", hours: 58 },
-            { name: "Member 4", hours: 53 },
-            { name: "Member 5", hours: 45 },
-            { name: "Member 6", hours: 38 }
+            { name: "Member 1", hours: "65h 0m" },
+            { name: "Member 2", hours: "62h 0m" },
+            { name: "Member 3", hours: "58h 0m" },
+            { name: "Member 4", hours: "53h 0m" },
+            { name: "Member 5", hours: "45h 0m" },
+            { name: "Member 6", hours: "38h 0m" }
         ]
     }
 };
@@ -95,8 +97,34 @@ function line(x1, y1, x2, y2, color = C.border) {
     ctx.stroke();
 }
 
-function formatHours(hours) {
-    const totalMinutes = Math.round(hours * 60);
+function parseHours(value) {
+    if (typeof value === "number" && Number.isFinite(value)) {
+        return Math.round(value * 60);
+    }
+
+    const text = String(value).trim().toLowerCase();
+
+    if (!text) {
+        return 0;
+    }
+
+    const hourMatch = text.match(/(\d+(?:\.\d+)?)\s*h/);
+    const minuteMatch = text.match(/(\d+(?:\.\d+)?)\s*m/);
+
+    if (hourMatch || minuteMatch) {
+        const hours = hourMatch ? Number(hourMatch[1]) : 0;
+        const minutes = minuteMatch ? Number(minuteMatch[1]) : 0;
+        return Math.round(hours * 60 + minutes);
+    }
+
+    const decimalHours = Number(text);
+    return Number.isFinite(decimalHours)
+        ? Math.round(decimalHours * 60)
+        : 0;
+}
+
+function formatHours(value) {
+    const totalMinutes = parseHours(value);
     const h = Math.floor(totalMinutes / 60);
     const m = totalMinutes % 60;
 
@@ -180,22 +208,8 @@ function drawFooter() {
 function drawDailyReport() {
 
     const members = DATA.daily.members
-    .filter(member => member.hours >= 8)
-    .sort((a, b) => b.hours - a.hours);
-
-    const total = members.reduce(
-        (sum, member) => sum + member.hours, 0
-    );
-
-    const completed = DATA.daily.members.filter(
-    m => m.hours >= DATA.dailyGoal
-).length;
-
-    const average = members.length
-        ? total / members.length : 0;
-
-    const completion = members.length
-        ? completed / members.length * 100 : 0;
+    .filter(member => parseHours(member.hours) >= parseHours(DATA.dailyMinimum))
+    .sort((a, b) => parseHours(b.hours) - parseHours(a.hours));
 
     drawBackground();
 
@@ -261,21 +275,8 @@ roundedRect(75, 260, 1450, 445, 16, C.card);
 function drawWeeklyReport() {
 
     const members = DATA.weekly.members
-    .filter(member => member.hours >= 60)
-    .sort((a, b) => b.hours - a.hours);
-    const total = members.reduce(
-        (sum, member) => sum + member.hours, 0
-    );
-
-    const completed = members.filter(
-        m => m.hours >= DATA.weeklyGoal
-    ).length;
-
-    const average = members.length
-        ? total / members.length : 0;
-
-    const completion = members.length
-        ? completed / members.length * 100 : 0;
+    .filter(member => parseHours(member.hours) >= parseHours(DATA.weeklyGoal))
+    .sort((a, b) => parseHours(b.hours) - parseHours(a.hours));
 
     drawBackground();
 
@@ -284,39 +285,6 @@ function drawWeeklyReport() {
         "Weekly study performance and achievements",
         DATA.weekly.date
     );
-    roundedRect(75, 455, 900, 445, 16, C.card);
-
-    text("WEEKLY GOAL ACHIEVER", 110, 505, 23,
-         C.white, "bold");
-
-    text("RANK", 115, 560, 15, C.muted, "bold");
-    text("MEMBER", 220, 560, 15, C.muted, "bold");
-    text("TOTAL HOURS", 520, 560, 15, C.muted, "bold");
-    text("PROGRESS", 690, 560, 15, C.muted, "bold");
-
-    line(110, 580, 940, 580);
-
-    members.slice(0, 7).forEach((member, i) => {
-
-        const y = 625 + i * 43;
-
-        text(`#${i + 1}`, 120, y, 20,
-             i === 0 ? C.green : C.white, "bold");
-
-        text(member.name, 220, y, 19);
-
-        text(formatHours(member.hours),
-             520, y, 18, C.blue, "bold");
-
-        const pct = member.hours / DATA.weeklyGoal * 100;
-
-        drawProgress(690, y - 13, 175, pct,
-            member.hours >= DATA.weeklyGoal
-            ? C.green : C.blue);
-
-        text(`${Math.round(pct)}%`,
-             890, y, 15, C.muted);
-    });
     roundedRect(75, 455, 1450, 445, 16, C.card);
     text("WEEKLY GOAL ACHIEVER", 110, 505, 23,
      C.white, "bold");
@@ -340,10 +308,12 @@ members.slice(0, 7).forEach((member, i) => {
     text(formatHours(member.hours),
          520, y, 18, C.blue, "bold");
 
-    const pct = member.hours / DATA.weeklyGoal * 100;
+    const memberMinutes = parseHours(member.hours);
+    const goalMinutes = parseHours(DATA.weeklyGoal);
+    const pct = memberMinutes / goalMinutes * 100;
 
     drawProgress(850, y - 13, 400, pct,
-        member.hours >= DATA.weeklyGoal
+        memberMinutes >= goalMinutes
         ? C.green : C.blue);
 
     text(`${Math.round(pct)}%`,
