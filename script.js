@@ -220,67 +220,52 @@ function drawDailyReport() {
         "Average Time", formatHours(average),
         "Per member", C.blue);
 
-    roundedRect(75, 455, 900, 445, 16, C.card);
+   
+    // DAILY WINNERS PODIUM
 
-    text("DAILY LEADERBOARD", 110, 505, 23,
+    roundedRect(75, 455, 1450, 445, 16, C.card);
+
+    text("DAILY TOP 3", 110, 505, 25,
          C.white, "bold");
 
-   text("RANK", 115, 560, 15, C.muted, "bold");
-text("MEMBER", 220, 560, 15, C.muted, "bold");
-text("STUDY TIME", 520, 560, 15, C.muted, "bold");
-text("STATUS", 1050, 560, 15, C.muted, "bold");
-    line(110, 580, 940, 580);
+    const topThree = members.slice(0, 3);
 
-    members.slice(0, 7).forEach((member, i) => {
+    const podiumPositions = [
+        { x: 800, height: 220, color: "#facc15", place: "1ST PLACE" },
+        { x: 470, height: 155, color: "#cbd5e1", place: "2ND PLACE" },
+        { x: 1130, height: 115, color: "#cd7f32", place: "3RD PLACE" }
+    ];
 
-        const y = 625 + i * 43;
+    topThree.forEach((member, i) => {
 
-        text(`#${i + 1}`, 120, y, 20,
-             i === 0 ? C.green : C.white, "bold");
+        const p = podiumPositions[i];
+        const baseY = 835;
+        const width = 250;
 
-        text(member.name, 220, y, 19);
+        // Member name
+        text(member.name, p.x, baseY - p.height - 75,
+             23, C.white, "bold", "center");
 
+        // Study time
         text(formatHours(member.hours),
-     520, y, 18, C.blue, "bold");
+             p.x, baseY - p.height - 43,
+             20, C.blue, "bold", "center");
 
-const status = member.hours >= DATA.dailyGoal
-    ? "ACHIEVED"
-    : "ALMOST THERE";
+        // Podium block
+        roundedRect(
+            p.x - width / 2,
+            baseY - p.height,
+            width,
+            p.height,
+            12,
+            p.color
+        );
 
-const statusColor = member.hours >= DATA.dailyGoal
-    ? C.green
-    : C.blue;
-
-text(status, 1050, y, 15, statusColor, "bold");
-
-        const pct = member.hours / DATA.dailyGoal * 100;
-
-        
+        // Position label
+        text(p.place, p.x, baseY - 30,
+             21, "#0b1220", "bold", "center");
     });
 
-    roundedRect(1005, 455, 520, 445, 16, C.card);
-
-    text("DAILY GOAL STATUS", 1045, 505, 23,
-         C.white, "bold");
-
-    text("9 HOURS", 1045, 570, 38,
-         C.green, "bold");
-
-    text("Required daily study goal",
-         1045, 605, 17, C.muted);
-
-    line(1045, 635, 1485, 635);
-
-    text("MEMBER COMPLETION RATE",
-         1045, 685, 16, C.muted, "bold");
-
-    text(`${Math.round(completion)}%`,
-         1045, 750, 45, C.white, "bold");
-
-    drawProgress(1045, 780, 420, completion, C.green);
-
-    text(`${completed} members completed their goal`,
-         1045, 835, 17, C.green);
 
     drawFooter();
 }
