@@ -12,11 +12,12 @@ const DATA = {
     weeklyGoal: 60,
 
     daily: {
-        date: "27 December 2026",
+        date: "28 December 2026",
 
         members: [
         { name: "Etquan", hours: 10.8333 },
-            { name: "Manvita", hours: 9.8333 }
+        { name: "Manvita", hours: 9.8333 },
+        { name: "Adnan", hours: 8.5}
 ]
     },
 
