@@ -100,10 +100,20 @@ body {
 
 .controls .download {
     background: #16a34a;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
 }
 
 .controls .download:hover {
     background: #15803d;
+}
+
+.download-icon {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
 }
 
 .preview {
