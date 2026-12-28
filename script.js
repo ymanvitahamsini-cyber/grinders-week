@@ -209,8 +209,8 @@ function drawDailyReport() {
 
    
     // DAILY WINNERS PODIUM
-roundedRect(75, 260, 1450, 640, 16, C.card);
-    text("DAILY TOP 3", 110, 505, 25,
+roundedRect(75, 260, 1450, 445, 16, C.card);
+    text("DAILY TOP 3", 110, 310, 25,
          C.white, "bold");
 
     const topThree = members.slice(0, 3);
@@ -224,7 +224,7 @@ roundedRect(75, 260, 1450, 640, 16, C.card);
     topThree.forEach((member, i) => {
 
         const p = podiumPositions[i];
-        const baseY = 835;
+        const baseY = 685;
         const width = 250;
 
         // Member name
