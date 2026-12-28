@@ -16,7 +16,8 @@ const DATA = {
 
         members: [
         { name: "Etquan", hours: 10.8333 },
-            { name: "Manvita", hours: 9.8333 }
+        { name: "Manvita", hours: 9.8333 },
+        { name: "Adnan", hours: 8.5}
 ]
     },
 
