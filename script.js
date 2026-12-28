@@ -205,21 +205,7 @@ function drawDailyReport() {
         DATA.daily.date
     );
 
-    drawStatCard(75, 260, 345, 165,
-        "Total Study Time", formatHours(total),
-        "Combined study hours", C.blue);
-
-    drawStatCard(445, 260, 345, 165,
-        "Participants", members.length.toString(),
-        "Active members", C.purple);
-
-    drawStatCard(815, 260, 345, 165,
-        "Goal Achievers", `${completed}/${members.length}`,
-        "Completed 9-hour goal", C.green);
-
-    drawStatCard(1185, 260, 340, 165,
-        "Average Time", formatHours(average),
-        "Per member", C.blue);
+    
 
    
     // DAILY WINNERS PODIUM
