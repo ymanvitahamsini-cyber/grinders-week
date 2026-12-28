@@ -425,11 +425,10 @@ footer {
     }
 
     canvas {
-        width: 900px;
-        max-width: none;
-        height: auto;
-    }
-
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+}
     footer {
         font-size: 9px;
         padding: 20px 10px;
