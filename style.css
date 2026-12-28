@@ -355,4 +355,85 @@ footer {
     .controls button {
         flex: 1;
     }
+
+/* Improved mobile responsive design */
+
+@media (max-width: 768px) {
+
+    .header {
+        padding: 20px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .header h1 {
+        font-size: 20px;
+        letter-spacing: 2px;
+    }
+
+    .header p {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .private-tag {
+        font-size: 9px;
+        padding: 8px 10px;
+    }
+
+    .container {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px;
+        gap: 15px;
+    }
+
+    .controls div {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .controls select,
+    .controls input,
+    .controls button {
+        width: 100%;
+        min-height: 44px;
+        font-size: 14px;
+    }
+
+    .preview {
+        padding: 12px;
+    }
+
+    .preview-heading {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .preview-heading h2 {
+        font-size: 16px;
+    }
+
+    .canvas-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    canvas {
+        width: 900px;
+        max-width: none;
+        height: auto;
+    }
+
+    footer {
+        font-size: 9px;
+        padding: 20px 10px;
+    }
+}
+
 }
