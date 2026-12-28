@@ -334,7 +334,7 @@ function drawWeeklyReport() {
 
     roundedRect(75, 455, 900, 445, 16, C.card);
 
-    text("WEEKLY LEADERBOARD", 110, 505, 23,
+    text("WEEKLY GOAL ACHIEVER", 110, 505, 23,
          C.white, "bold");
 
     text("RANK", 115, 560, 15, C.muted, "bold");
@@ -366,7 +366,7 @@ function drawWeeklyReport() {
              890, y, 15, C.muted);
     });
     roundedRect(75, 455, 1450, 445, 16, C.card);
-    text("WEEKLY LEADERBOARD", 110, 505, 23,
+    text("WEEKLY GOAL ACHIEVER", 110, 505, 23,
      C.white, "bold");
 
 text("RANK", 115, 560, 15, C.muted, "bold");
