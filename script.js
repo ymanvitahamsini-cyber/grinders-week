@@ -209,18 +209,16 @@ function drawDailyReport() {
 
    
     // DAILY WINNERS PODIUM
-
-    roundedRect(75, 455, 1450, 445, 16, C.card);
-
+roundedRect(75, 260, 1450, 640, 16, C.card);
     text("DAILY TOP 3", 110, 505, 25,
          C.white, "bold");
 
     const topThree = members.slice(0, 3);
 
     const podiumPositions = [
-        { x: 800, height: 220, color: "#facc15", place: "1ST PLACE" },
-        { x: 470, height: 155, color: "#cbd5e1", place: "2ND PLACE" },
-        { x: 1130, height: 115, color: "#cd7f32", place: "3RD PLACE" }
+       { x: 800, height: 220, color: "#facc15", place: "1ST PLACE" },
+{ x: 470, height: 155, color: "#cbd5e1", place: "2ND PLACE" },
+{ x: 1130, height: 115, color: "#cd7f32", place: "3RD PLACE" }
     ];
 
     topThree.forEach((member, i) => {
