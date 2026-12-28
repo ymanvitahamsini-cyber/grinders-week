@@ -290,9 +290,9 @@ text(status, 1050, y, 15, statusColor, "bold");
 
 function drawWeeklyReport() {
 
-    const members = [...DATA.weekly.members]
-        .sort((a, b) => b.hours - a.hours);
-
+    const members = DATA.weekly.members
+    .filter(member => member.hours >= 60)
+    .sort((a, b) => b.hours - a.hours);
     const total = members.reduce(
         (sum, member) => sum + member.hours, 0
     );
