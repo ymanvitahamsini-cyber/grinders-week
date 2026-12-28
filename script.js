@@ -15,13 +15,9 @@ const DATA = {
         date: "27 December 2026",
 
         members: [
-            { name: "Member 1", hours: 10.5 },
-            { name: "Member 2", hours: 9.2 },
-            { name: "Member 3", hours: 8.5 },
-            { name: "Member 4", hours: 7.5 },
-            { name: "Member 5", hours: 6.0 },
-            { name: "Member 6", hours: 4.5 }
-        ]
+        { name: "Etquan", hours: 10.8333 },
+            { name: "Manvita", hours: 9.8333 }
+]
     },
 
     weekly: {
@@ -190,9 +186,9 @@ function drawDailyReport() {
         (sum, member) => sum + member.hours, 0
     );
 
-    const completed = members.filter(
-        m => m.hours >= DATA.dailyGoal
-    ).length;
+    const completed = DATA.daily.members.filter(
+    m => m.hours >= DATA.dailyGoal
+).length;
 
     const average = members.length
         ? total / members.length : 0;
