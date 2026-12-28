@@ -300,23 +300,6 @@ function drawWeeklyReport() {
         "Weekly study performance and achievements",
         DATA.weekly.date
     );
-
-    drawStatCard(75, 260, 345, 165,
-        "Total Study Time", formatHours(total),
-        "Combined weekly study hours", C.blue);
-
-    drawStatCard(445, 260, 345, 165,
-        "Participants", members.length.toString(),
-        "Weekly participants", C.purple);
-
-    drawStatCard(815, 260, 345, 165,
-        "Goal Achievers", `${completed}/${members.length}`,
-        "Completed 60-hour goal", C.green);
-
-    drawStatCard(1185, 260, 340, 165,
-        "Average Time", formatHours(average),
-        "Per member", C.blue);
-
     roundedRect(75, 455, 900, 445, 16, C.card);
 
     text("WEEKLY GOAL ACHIEVER", 110, 505, 23,
